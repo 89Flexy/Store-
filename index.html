@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexy Store</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f8f7f2;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    z-index: 1002;
+  }
+
+  /* HAMBURGER */
+  .menu-icon {
+    width: 28px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1003;
+  }
+  .menu-icon div {
+    height: 3px;
+    background-color: #000;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .menu-icon.active div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .menu-icon.active div:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-icon.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* RIGHT ICONS */
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .top-right img {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  .top-right img:hover {
+    transform: scale(1.15);
+  }
+
+  /* TOP BAR LOGO */
+  .top-logo {
+    width: 189px;
+    height: auto;
+    margin-left: 5px;
+    margin-top: 46px;
+    cursor: ;
+    vertical-align: middle;
+    transition: transform 0.2s ease;
+  }
+  .top-logo:hover {
+    transform: scale(1.05);
+  }
+
+  /* SEARCH BAR */
+  .top-search {
+    position: fixed;
+    top: 45px; /* below top bar */
+    left: 0;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transform: translateY(-100%);
+    visibility: hidden;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 1004;
+  }
+  .top-search.active {
+    transform: translateY(0);
+    visibility: visible;
+    opacity: 1;
+  }
+ .top-search input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 2px solid #000;  /* black border */
+  border-radius: 10px;         /* square edges */
+  font-weight: bold;        /* bold text */
+  outline: none;            /* remove default focus outline */
+}
+.top-search input:focus {
+  border-color: #000;       /* stay black on focus */
+  box-shadow: none;         /* no glow */
+}
+  .top-search button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f5f5f5;
+    padding: 100px 40px 40px;
+    box-sizing: border-box;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease-in-out;
+    z-index: 1000;
+  }
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: 5px 0 25px rgba(0,0,0,0.3);
+  }
+  .sidebar a {
+    display: block;
+    font-size: 1.3rem;
+    color: #3a3a3a;
+    text-decoration: none;
+    margin: 10px 0;
+  }
+  .sidebar a:hover {
+    color: #000;
+  }
+
+  .social {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .social a {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #3a3a3a;
+    font-size: 0.95rem;
+  }
+  .social a img {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* OVERLAY */
+  .overlay {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.3);
+    opacity:0; visibility:hidden;
+    transition: opacity 0.3s ease;
+    z-index:900;
+  }
+  .overlay.active {
+    opacity:1;
+    visibility:visible;
+  }
+
+  /* RESPONSIVE */
+  @media screen and (max-width: 500px){
+    .top-right img { width: 24px; height: 24px; }
+    .menu-icon { width: 22px; height: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <!-- Hamburger -->
+  <div class="menu-icon" id="menuBtn">
+    <div></div><div></div><div></div>
+  </div>
+
+  <!-- Logo -->
+  <img src="https://i.ibb.co/G4V1tnF9/20251016-233200.png" alt="Logo" class="top-logo">
+
+  <!-- Right Icons -->
+  <div class="top-right">
+    <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="Search">
+    <img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Login">
+    <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Cart">
+  </div>
+</div>
+
+<!-- SEARCH BAR -->
+<div class="top-search" id="topSearch">
+  <input type="text" placeholder="Search products..." id="searchInput">
+  <button id="searchClose">&times;</button>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <a href="#">Home</a>
+  <a href="#">Orders</a>
+  <a href="#">Track your order</a>
+  <a href="#">Products</a>
+  <a href="#">Return Policy</a>
+  <a href="#">About us</a>
+  <a href="#">Contact us</a>
+  <a href="#">Shipping Policy</a>
+  <a href="#">Terms of Service</a>
+
+  <div class="social">
+    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1144/1144760.png" alt="Login"><span>Login</span></a>
+    <a href="#"><img src="https://i.ibb.co/MxRg0WcW/Facebook-Icon-Black.png" alt="Facebook"><span>Facebook</span></a>
+    <a href="#"><img src="https://i.ibb.co/ns7RR58y/images.png" alt="Instagram"><span>Instagram</span></a>
+    <a href="#"><img src="https://i.ibb.co/XrLFCJYS/hd-black-round-circle-outline-youtube-yt-logo-icon-png-701751695120640nmh2ehgx1v.png" alt="YouTube"><span>YouTube</span></a>
+  </div>
+</div>
+<!-- Rotating Heading Bar -->
+<div id="headingBar">
+  <span id="headingText">Save Up to 50%</span>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+#headingBar {
+  position: fixed;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: #e67e22; /* darker orange */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 1003;
+}
+
+#headingText {
+  position: absolute;
+  white-space: nowrap;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.5rem;
+  font-weight: 600;
+  color: #000; /* black text */
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+</style>
+
+<script>
+const texts = ["Save Up to 50%", "Flexy Store", "25% Off", "Diwali Sale Live"];
+let index = 0;
+const el = document.getElementById("headingText");
+
+function showNextText() {
+  el.style.transform = "translateX(-100%)";
+  el.style.opacity = 0;
+
+  setTimeout(() => {
+    el.textContent = texts[index];
+    index = (index + 1) % texts.length;
+
+    el.style.transform = "translateX(0%)";
+    el.style.opacity = 0;
+
+    void el.offsetWidth;
+
+    el.style.transform = "translateX(100)";
+    el.style.opacity = 1;
+  },799 );
+}
+
+el.textContent = texts[0];
+el.style.transform = "translateX(0)";
+el.style.opacity = 1;
+index = 1;
+
+setInterval(showNextText, 2500);
+</script>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+
+// SIDEBAR TOGGLE
+menuBtn.addEventListener('click', () => {
+  menuBtn.classList.toggle('active');
+  sidebar.classList.toggle('active');
+  overlay.classList.toggle('active');
+});
+
+overlay.addEventListener('click', () => {
+  menuBtn.classList.remove('active');
+  sidebar.classList.remove('active');
+  overlay.classList.remove('active');
+});
+
+// SEARCH BAR TOGGLE
+const searchIcon = document.querySelector('.top-right img[alt="Search"]');
+const topSearch = document.getElementById('topSearch');
+const searchClose = document.getElementById('searchClose');
+
+searchIcon.addEventListener('click', () => {
+  topSearch.classList.toggle('active');
+  if(topSearch.classList.contains('active')){
+    document.getElementById('searchInput').focus();
+  }
+});
+
+searchClose.addEventListener('click', () => {
+  topSearch.classList.remove('active');
+});
+</script>
+
+</body>
+  </html>
+  
