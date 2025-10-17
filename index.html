@@ -377,26 +377,25 @@ searchClose.addEventListener('click', () => {
     margin-top: 44px; /* Change this value to move image down/up */
   }
 
-  /* Dots */
+  /* Dots BELOW image */
   .dots {
-    position: absolute;
-    bottom: 10px; /* adjust vertical position */
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
-    gap: 5px;
+    justify-content: center;
+    margin-top: 8px;
+    gap: 6px;
   }
 
   .dot {
-    height: 8px; /* smaller dots */
-    width: 8px;
-    background-color: rgba(255,255,255,0.5);
+    height: 10px;
+    width: 10px;
+    background-color: rgba(0,0,0,0.3);
     border-radius: 50%;
     cursor: pointer;
+    transition: background-color 0.3s ease;
   }
 
   .dot.active {
-    background-color: #fff;
+    background-color: #000;
   }
 </style>
 </head>
@@ -416,6 +415,144 @@ searchClose.addEventListener('click', () => {
   </div>
 </div>
 
+<br>
+
+<h2 class="our-products">Our Products</h2>
+
+<div class="products-grid">
+  <div class="product">
+    <img src="https://i.ibb.co/r2458dFH/20251017-183708.jpg" alt="AirPods">
+    <p class="product-name">AirPods</p>
+    <p class="product-price">
+      <span class="original-price">₹999</span>
+      <span class="sale-price">₹1</span>
+    </p>
+    <button class="add-cart">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="https://i.ibb.co/XxCyXQwT/20251017-183736.jpg" alt="Iphone 17">
+    <p class="product-name">Iphone 17</p>
+    <p class="product-price">
+      <span class="original-price">₹999</span>
+      <span class="sale-price">₹799</span>
+    </p>
+    <button class="add-cart">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="https://i.ibb.co/PzPFTxhw/20251017-183621.jpg" alt="HeadPhone">
+    <p class="product-name">HeadPhone</p>
+    <p class="product-price">
+      <span class="original-price">₹599</span>
+      <span class="sale-price">₹399</span>
+    </p>
+    <button class="add-cart">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="https://i.ibb.co/DHBPJxwP/20251017-183647.jpg" alt="HeadPhone">
+    <p class="product-name">HeadPhone</p>
+    <p class="product-price">
+      <span class="original-price">₹599</span>
+      <span class="sale-price">₹449</span>
+    </p>
+   <button class="add-cart" onclick="addToCart(this, 'YOUR_LINK_HERE')">Add to Cart</button>
+</div>
+
+<style>
+.our-products {
+  text-align: left;
+  margin: 15px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #000;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: -20px; /* kam gap */
+  padding: 10px 20px;
+  margin-bottom: 30px;
+}
+
+.product {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 10px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product:hover {
+  transform: scale(1.05);
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 8px 0 2px;
+  color: #000;
+}
+
+.product-price {
+  font-weight: 700;
+  color: #e67e22;
+  margin: 2px 0 8px;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-bottom: 2px;
+}
+
+.sale-price {
+  color: #e67e22;
+  font-size: 1rem;
+}
+
+.add-cart {
+  background-color: transparent; /* transparent background */
+  color: #000;                  /* text black */
+  border: 3px solid #000;       /* black border */
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 17px;          /* rounded edges */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-cart .spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #000;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+</style>
 <script>
 let currentIndex = 0;
 const slides = document.querySelector('.slides');
@@ -454,6 +591,8 @@ function resetInterval() {
     showSlide(currentIndex + 1);
   }, 5000);
 }
+
+
 </script>
 </body>
   </html>
