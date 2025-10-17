@@ -345,7 +345,116 @@ searchClose.addEventListener('click', () => {
   topSearch.classList.remove('active');
 });
 </script>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  .slider {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 20px auto;
+  }
+
+  .slides {
+    display: flex;
+    transition: transform 1s ease-in-out;
+  }
+
+  .slides img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* Add margin-top or margin-bottom to move images */
+    margin-top: 44px; /* Change this value to move image down/up */
+  }
+
+  /* Dots */
+  .dots {
+    position: absolute;
+    bottom: 10px; /* adjust vertical position */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+  }
+
+  .dot {
+    height: 8px; /* smaller dots */
+    width: 8px;
+    background-color: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background-color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="slider">
+  <div class="slides">
+    <img src="https://i.ibb.co/5Xmd6WGb/20251017-161832.jpg" alt="Slide 1">
+    <img src="https://i.ibb.co/KC6SnG5/20251017-162520.jpg" alt="Slide 2">
+    <img src="https://i.ibb.co/0y5m1nTB/20251017-165253.jpg" alt="Slide 3">
+  </div>
+
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
+
+<script>
+let currentIndex = 0;
+const slides = document.querySelector('.slides');
+const images = document.querySelectorAll('.slides img');
+const dots = document.querySelectorAll('.dot');
+
+function showSlide(index) {
+  if(index >= images.length) currentIndex = 0;
+  else if(index < 0) currentIndex = images.length - 1;
+  else currentIndex = index;
+
+  const offset = Array.from(images).slice(0, currentIndex).reduce((acc, img) => acc + img.clientWidth, 0);
+  slides.style.transform = `translateX(${-offset}px)`;
+
+  dots.forEach(dot => dot.classList.remove('active'));
+  dots[currentIndex].classList.add('active');
+}
+
+// Auto-slide every 5 seconds
+let slideInterval = setInterval(() => {
+  showSlide(currentIndex + 1);
+}, 5000);
+
+// Dots navigation
+dots.forEach((dot, idx) => {
+  dot.addEventListener('click', () => {
+    showSlide(idx);
+    resetInterval();
+  });
+});
+
+// Reset interval after manual change
+function resetInterval() {
+  clearInterval(slideInterval);
+  slideInterval = setInterval(() => {
+    showSlide(currentIndex + 1);
+  }, 5000);
+}
+</script>
 </body>
   </html>
   
